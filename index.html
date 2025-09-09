@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Pinch Draw — Thumb + Index</title>
+</head>
+<body>
+  <div id="app">
+    <video id="video" playsinline style="display:none"></video>
+    <canvas id="view"></canvas>
+
+    <div class="controls" id="controls">
+      <button id="startBtn" class="primary"><img src="sprite/cam.png" class="but" alt="Start"></button>
+      <button id="stopBtn" class="danger" disabled><img src="sprite/stop.png" class="but" alt="stop"></button>
+      <button id="clearBtn"><img src="sprite/clear.png" class="but" alt="Clear Screen"></button>
+      <button id="togglePaintBtn" class="warn"><img src="sprite/color.png" class="but" id="Color ON/OFF" alt=""></button>
+      <button id="toggleOverlayBtn"><img src="sprite/overlay.png" class="but" id="overlay" alt="RIG ON/OFF"></button>
+    </div>
+
+    <div class="status" id="statusPanel">
+      <div id="camStatus">Camera: stopped</div>
+      <div id="pinchStatus" class="small">Pinch: —</div>
+      <div id="info" class="small">Threshold: auto</div>
+    </div>
+
+    <div class="hint" id="hint">Connect thumb + index (pinch). When pinch-held, painting follows the midpoint.</div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+ <script src="main.js"></script>
+</body>
+</html>

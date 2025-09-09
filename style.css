@@ -1,0 +1,92 @@
+:root {
+      --bg: #0b0e12;
+      --panel: rgba(8,10,12,0.6);
+      --accent: #7efc6f;
+      --muted: rgba(255,255,255,0.8);
+      --danger: #ff6b6b;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;color:var(--muted)}
+    #app {
+      position:relative;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      display:block;
+    }
+
+    /* single canvas that shows the video + overlays */
+    canvas#view {
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      touch-action:none;
+      background:#050607;
+    }
+
+    .controls {
+    position: absolute;
+    left: 14px;
+    top: 250px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column; /* Кнопки располагаются вертикально */
+    gap: 8px;
+    align-items: center;
+    background: linear-gradient(to right, rgba(0, 43, 186), rgba(0, 1, 82)); /* Градиент с прозрачностью */
+    padding: 10px;
+    border-radius: 11px;
+    backdrop-filter: blur(6px);
+
+    /* Добавляем обводку */
+    /*outline: 2.5px solid #000000; Цвет и толщина обводки */
+ 
+    }
+
+    .controls button {
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .controls button.primary { border-color: rgba(126,252,111,0.04); box-shadow:0 6px 20px rgba(126,252,111,0.04); }
+    .controls button.warn { border-color: rgba(126,252,111,0.04); }
+    .controls button.danger { border-color: rgba(126,252,111,0.04); }
+
+    .but {
+      width: 40px;
+      height: 40px;
+      filter: invert(1) brightness(2) contrast(0.8);
+    }
+    .status {
+      position:absolute;
+      right:14px;
+      top:14px;
+      z-index:30;
+      background:var(--panel);
+      padding:10px 12px;
+      border-radius:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .hint {
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      z-index:30;
+      background:rgba(0,0,0,0.45);
+      padding:8px 14px;
+      border-radius:12px;
+      font-size:14px;
+      color:#fff;
+    }
+
+    .small {
+      font-size:12px;
+      opacity:0.85;
+    }
